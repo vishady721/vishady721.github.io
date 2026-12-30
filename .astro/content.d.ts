@@ -124,15 +124,7 @@ declare module 'astro:content' {
 		: any;
 
 	type DataEntryMap = {
-		"letter": Record<string, {
-  id: string;
-  body?: string;
-  collection: "letter";
-  data: any;
-  rendered?: RenderedContent;
-  filePath?: string;
-}>;
-"mathNotes": Record<string, {
+		"mathNotes": Record<string, {
   id: string;
   body?: string;
   collection: "mathNotes";

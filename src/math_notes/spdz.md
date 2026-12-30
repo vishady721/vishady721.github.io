@@ -3,6 +3,9 @@ title: "SPDZ"
 tags: ["Multiparty Computation"]
 ---
 
+# SPDZ
+
+### ([Paper](https://link.springer.com/chapter/10.1007/978-3-642-32009-5_38#preview))
 *(These are notes that I wrote with Ryan Cao!)*
 <aside class="callout">
 <h3>
@@ -81,9 +84,9 @@ Multiplication
 </h3>
 </aside>
 
-We assume that we have access to an *authenticated *Beaver triple, i.e., that we have shares $\langle a \rangle, \langle b \rangle, \langle c \rangle$ such that $ab = c$. We go over how to authenticate the Beaver triple in the next section.
+We assume that we have access to an *authenticated* Beaver triple, i.e., that we have shares $\langle a \rangle, \langle b \rangle, \langle c \rangle$ such that $ab = c$. We go over how to authenticate the Beaver triple in the next section.
 
-In order to get shares $\color{hotpink} \langle xy \rangle$, first the parties **partially open **the value $\delta = x - a$ and $\epsilon = y - b$. A **partial opening** is when the parties reveal the share of the *data* (in this case, $(x - a)_i$ and $(y - b)_i$) but not the share of the MAC. Parties keep track of all partially opened values and defer the MAC check to the end of the protocol.
+In order to get shares $\color{hotpink} \langle xy \rangle$, first the parties **partially open** the value $\delta = x - a$ and $\epsilon = y - b$. A **partial opening** is when the parties reveal the share of the *data* (in this case, $(x - a)_i$ and $(y - b)_i$) but not the share of the MAC. Parties keep track of all partially opened values and defer the MAC check to the end of the protocol.
 
 Then, the parties compute their shares:
 
@@ -159,7 +162,7 @@ Opening Random Values (Extended Shares)
 </aside>
 
 
-The above requires securely opening a random value distributed across all the parties. In order to do so, we define the following **extended share notation for **$\mathcal{P}_i$**:**
+The above requires securely opening a random value distributed across all the parties. In order to do so, we define the following **extended share notation** for $\mathcal{P}_i$:
 
 $$
 \color{darkturquoise}
@@ -214,7 +217,7 @@ Commit Phase
 Let’s assume that $\mathcal{P}_i$ wishes to commit to a value $x$. The protocol is very similar to that of the “introducing inputs” protocol, where we assume that during the preprocessing step, the dealer has already computed and distributed an extended share of randomness $\color{darkturquoise} 
 \llbracket r \rrbracket$ to the parties. 
 
-First, as in the “introducing inputs” protocol, the parties collectively open $r$ to $\mathcal{P}_i$, who checks the validity of the opening against its MAC key $\beta_i$. Next, $\mathcal{P}_i$ broadcasts* (see Broadcasting section below) the value $(x - r)$ to all other parties. This concludes the *commit* phase.
+First, as in the “introducing inputs” protocol, the parties collectively open $r$ to $\mathcal{P}_i$, who checks the validity of the opening against its MAC key $\beta_i$. Next, $\mathcal{P}_i$ *broadcasts* (see Broadcasting section below) the value $(x - r)$ to all other parties. This concludes the *commit* phase.
 
 <aside class="callout">
 <h3>
@@ -328,7 +331,7 @@ There are a few places within the protocol where a single or multiple parties mu
 - During a partial open (of the value $x$, for example), a single party receives all the shares $x_j$, reconstructs $x \overset{\text{Assign}}{=} \sum_j x_j$, and sends $x$ to all parties.
 - During the “introducing inputs” protocol, $\mathcal{P}_i$ must send the blinded value $(x - r)$ to all other parties. Note that this is also the case for the commit phase of the commitment protocol described above.
 
-If that single party were to (maliciously) send different values to different parties, they could cheat and affect the output of the computation without being caught (since public values don’t have MACs associated with them and are assumed to be known *consistently *by all parties). 
+If that single party were to (maliciously) send different values to different parties, they could cheat and affect the output of the computation without being caught (since public values don’t have MACs associated with them and are assumed to be known *consistently* by all parties). 
 
 We assume that $\mathcal{P}_i$ wishes to broadcast a public value $x$ to all other parties. The simplest way is for $\mathcal{P}_i$ to send $x$ to all other parties, which requires $O(n)$ communication for $n$ parties. However, this protocol is vulnerable to precisely the above attack, where $\mathcal{P}_i$ sends $x$ to one party and $x' \neq x$ to another, violating the invariant that all parties know the *same* public value.
 

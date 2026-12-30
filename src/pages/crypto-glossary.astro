@@ -1,21 +1,22 @@
 --- 
 import BaseLayout from "../layouts/BaseLayout.astro"; 
 const pageTitle = "Crypto Glossary";
+import {Content} from "../cryptoglossary.md";
+import "katex/dist/katex.min.css";
 ---
 
 <BaseLayout pageTitle={pageTitle} pageHeader="Crypto Glossary"> 
-<p>
-</p>
+<Content />
 </BaseLayout>
 
 <style>
     :global(a.glossary) {
-        font-weight: 450 !important;
-        color: #2059a3;
+        font-weight: bold !important;
+        color: #2059a3 !important;
     }
 
     :global(.dark) :global(a.glossary) {
-    font-weight: 450 !important;
+    font-weight: bold !important;
     color: #a8ceff;
   }
 </style>
