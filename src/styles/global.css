@@ -1,0 +1,153 @@
+html {
+    background-color: #fef4ee;
+}
+
+body {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 84ch;
+    padding: 1rem;
+    line-height: 1.5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 62px;
+    font-weight: 400;
+    margin-bottom: 0;
+    margin-top: 0.3em;
+}
+
+html.dark {
+    background-color: #151335;
+    color: #c7c3ff;
+}
+
+
+.zilla-slab-base {
+    font-family: "Zilla Slab";
+    font-weight: 350;
+    font-style: normal;
+    font-size: 1.2rem;
+}
+
+a {
+    color: #b7018d;
+    text-decoration: none;
+}
+
+a:hover{
+    font-weight: 450;
+    /* text-decoration: underline; */
+}
+
+.dark .nav-links a {
+    color: #ffe3ff;
+}
+
+.dark a {
+    color: #ffffff;
+}
+
+/* nav styles */
+
+.nav-links {
+    width: 100%;
+    display: none;
+    margin: 0;
+}
+
+.nav-links a {
+    display: block;
+    text-align: center;
+    padding: 10px 0;
+    text-decoration: underline;
+    font-weight: 350;
+    font-size: 1.4rem;
+    color: #014c14;
+}
+
+.nav-links a:hover {
+    font-weight: 450;
+}
+
+.tags a {
+    color: #9d367d;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.tag {
+    margin: 0.15em;
+    border-radius: 0.5em;
+    padding: 0.5em 1em;
+    font-size: 0.85em;
+    background-color: #fff4fd;
+}
+
+
+.dark .tag {
+    background-color: #3d256b;
+}
+
+.dark .tag a {
+    color: #ababab;
+}
+
+.tag a:hover {
+    font-weight: 350;
+    text-decoration: underline;
+}
+
+
+@media screen and (min-width: 636px) {
+    .nav-links {
+        text-align: center;
+        display: block;
+        position: static;
+        width: auto;
+        background: none;
+    }
+
+    .nav-links a {
+        display: inline-block;
+        padding: 15px 20px;
+    }
+
+}
+
+@media screen and (max-width: 636px) {
+    .nav-links {
+        display: flex;
+        position: static;
+        width: auto;
+        background: none;
+    }
+
+    .nav-links a {
+        display: inline-block;
+        padding: 10px 15px;
+    }
+}
+
+.callout {
+    --accent: #623ea0; /* default */
+    background-color: color-mix(in srgb, var(--accent) 10%, white);
+    border-left: 4px solid var(--accent);
+    border-radius: 0.5em;
+    padding: 0.25em 1em;
+    margin: 1em 0;
+}
+
+.dark .callout {
+    background-color: color-mix(in srgb, var(--accent) 30%, #151335);
+}

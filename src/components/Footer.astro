@@ -1,0 +1,62 @@
+---
+
+---
+
+<style>
+    footer {
+        align-items: center;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+
+
+    .socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    }
+
+    .socialsdesc {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    }
+
+    .socials img {
+    width: 30px;
+    opacity: 0.8;
+    }
+
+    .socials img:hover {
+    width: 32px;
+    }
+
+
+    .socials .dark-icon {
+    display: none;
+    }
+
+    :global(.dark) .socials .light-icon {
+        display: none;
+    }
+
+    :global(.dark) .socials .dark-icon {
+        display: inline;
+    }
+
+</style>
+
+<footer>
+ <div class="socialsdesc">
+    <p>Thanks for stopping by! Please reach out for any reason :•)</p>
+    </div>
+     <div class="socials">
+      <a href="mailto:vishruti@cmu.edu" aria-label="Email me">
+      <img class="email light-icon" src="/email.png" alt="Email me" />
+      <img class="email dark-icon" src="/emaildark.png" alt="Email me" />
+    </a>
+     </div>
+</footer>

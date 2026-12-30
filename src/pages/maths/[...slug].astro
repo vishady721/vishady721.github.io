@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from "astro:content";
+import MarkdownMathNotesLayoutAstroComponent from "../../layouts/MarkdownMathNotesLayout.astro";
+
+export async function getStaticPaths() {
+  const mathNotes = await getCollection("mathNotes");
+
+  return mathNotes.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<MarkdownMathNotesLayoutAstroComponent frontmatter={post.data}>
+  <Content />
+</MarkdownMathNotesLayoutAstroComponent>

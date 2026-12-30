@@ -1,0 +1,71 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const pageTitle = "Cryptography Notes";
+const mathNotes = await getCollection("mathNotes");
+const tags = [
+  ...new Set(mathNotes.map((post: any) => post.data.tags).flat()),
+];
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<BaseLayout pageTitle={pageTitle} pageHeader="Cryptography Notes"> <p> These are
+  notes on some cryptography topics I've taken over the years (some more
+  complete than others)! I maintain a glossary of cryptography definitions <a
+  href="/crypto-glossary">here</a>. The rest of the notes below are ordered by
+  topic. Please do not hesitate to reach out if there are any mistakes you
+  notice or if there is something you would like to see! </p>
+  
+    {tags.map((tag) => (
+    <section>
+      <h3>{tag}</h3>
+      <ul>
+        {mathNotes
+          .filter((post) => post.data.tags.includes(tag))
+          .map((post) => (
+            <li>
+              <a href={`/maths/${post.id}/`}>{post.data.title}</a>
+            </li>
+          ))}
+      </ul>
+    </section>
+  ))}
+  
+  
+   </BaseLayout>
+
+<style>
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    margin: 0.25em;
+    border-radius: 0.5em;
+    padding: 0.5em 1em;
+    font-size: 1.15em;
+    background-color: #f8fcfd;
+  }
+
+  :global(a.tags) {
+    font-weight: 450 !important;
+    color: #2059a3;
+  }
+
+  :global(.dark) :global(a.tags) {
+    font-weight: 450 !important;
+    color: #7aaef3;
+  }
+
+  :global(.dark) .tag {
+    background-color: #3d256b;
+  }
+
+  :global(.dark) .tag a {
+    color: #ababab !important;
+  }
+</style>

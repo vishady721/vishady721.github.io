@@ -1,0 +1,21 @@
+--- 
+import BaseLayout from "../layouts/BaseLayout.astro"; 
+const pageTitle = "Crypto Glossary";
+---
+
+<BaseLayout pageTitle={pageTitle} pageHeader="Crypto Glossary"> 
+<p>
+</p>
+</BaseLayout>
+
+<style>
+    :global(a.glossary) {
+        font-weight: 450 !important;
+        color: #2059a3;
+    }
+
+    :global(.dark) :global(a.glossary) {
+    font-weight: 450 !important;
+    color: #a8ceff;
+  }
+</style>
