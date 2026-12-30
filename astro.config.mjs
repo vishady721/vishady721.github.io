@@ -9,7 +9,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 
 export default defineConfig({
-  site: "https://burritotortilla.com",
+  site: "https://vishruti.me",
   integrations: [preact()],
   markdown: {
     processor: unified({
